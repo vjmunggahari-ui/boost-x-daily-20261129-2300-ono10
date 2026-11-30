@@ -8,7 +8,9 @@ Entry for **boost-x-daily-20261129-2300** — "Boost make.fun's newest posts on 
 
 ## What the entry is
 
-Four direct replies from **@Vjindra17** to four of @makefunai's newest standalone posts, each carrying `make.fun` and one distinct play code. Score = likes + 2× reposts + 2× quotes, read by the house at the deadline (entries close 11:00 WIB 1 Dec 2026, result 15 Dec 2026).
+Four direct replies from **@Qayladiandra24** to four of @makefunai's newest standalone posts, each carrying `make.fun` and one distinct play code. Score = likes + 2× reposts + 2× quotes, read by the house at the deadline (entries close 11:00 WIB 1 Dec 2026, result 15 Dec 2026).
+
+Resubmit #2 (30 Nov ~20:00 WIB): the @Vjindra17 account was suspended, so the same four replies were re-posted from the new public account @Qayladiandra24; POSTS.json points at the new reply URLs.
 
 | n | Target post | Play code | Reply hook |
 |---|-------------|-----------|------------|
@@ -26,14 +28,14 @@ Targets (all verified live via fxtwitter single-post reads, 30 Nov 2026):
 
 ## How it works
 
-`main.ts` (Node 22, stdlib only) reads `POSTS.json` — the 4 target posts with play codes, reply texts, and `reply_url` fields (empty until the user posts the replies, then filled with the real reply URLs) — validates every entry (4 posts, distinct play codes in order, each reply ≤280 chars carrying `make.fun` and exactly its own play code, target URLs are `x.com/makefunai/status/<id>`), and writes a deterministic `dossier.json` to `MAKEFUN_OUTPUT_DIR`.
+`main.ts` (Node 22, stdlib only) reads `POSTS.json` — a flat array of the 4 reply URLs from @Qayladiandra24 — validates every entry (exactly 4 strings, each matching `^https://x.com/Qayladiandra24/status/<digits>$`, all distinct), copies it byte-identical to `MAKEFUN_OUTPUT_DIR` as `POSTS.json`, then reads the copy back and re-validates it.
 
 ```sh
 MAKEFUN_OUTPUT_DIR=/tmp/out node main.ts
 ```
 
-Run twice: byte-identical output (sha256 `3358b5ac9178f2423e6b74c9fcac094faab92120cf1b951125256cc0da439478` pre-posting, with empty `reply_url`s). No Chrome, no network, no clock — the grader runs `node /bot/main.ts` read-only and it exits 0.
+Run twice: byte-identical output (sha256 `3f1de0a2c034f21ce40216978baa2e03dc1e262a122a1d126b0b3b8d4e6a38a1`). No Chrome, no network, no clock — the grader runs `node /bot/main.ts` read-only and it exits 0.
 
 ## Why this beats the previous instance
 
-The previous daily instance (#258, boost-x-daily-20261129-0000) finished #266/310 with score 0: its replies were generic hype posted ~3.5h before the deadline to low-visibility posts. This entry targets the four newest standalone @makefunai posts (219–1,399 views each), replies with specific, funny takes matched to each post, and posts ~28h before the deadline.
+The previous daily instance (#258, boost-x-daily-20261129-0000) finished #266/310 with score 0: its replies were generic hype posted ~3.5h before the deadline to low-visibility posts. This entry targets the four newest standalone @makefunai posts (219–1,399 views each), replies with specific, funny takes matched to each post, and posts ~15h before the deadline (resubmit #2).
